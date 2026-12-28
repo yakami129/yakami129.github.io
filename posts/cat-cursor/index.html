@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>把鼠标指针变成一只会喵叫的小猫：Cat Cursor 2.0 官网、国内直链与免费开源版完整安装教程 · 人类早下班</title><meta name="description" content="小红书刷屏「猫咪鼠标 2.0 宣布免费」，实查官网真相是新用户仍需 5 美元买断、老用户免费升级，企鹅等 21 只宠物另收 1 美元/只。整理官网、国内直链与 4 款免费开源平替保姆级安装教程，附 32 秒有声实玩演示。"><meta name="author" content="Yakami"><meta property="og:title" content="把鼠标指针变成一只会喵叫的小猫：Cat Cursor 2.0 官网、国内直链与免费开源版完整安装教程 · 人类早下班"><meta property="og:description" content="小红书刷屏「猫咪鼠标 2.0 宣布免费」，实查官网真相是新用户仍需 5 美元买断、老用户免费升级，企鹅等 21 只宠物另收 1 美元/只。整理官网、国内直链与 4 款免费开源平替保姆级安装教程，附 32 秒有声实玩演示。"><meta property="og:type" content="article"><meta property="og:url" content="https://yakami129.github.io/posts/cat-cursor/"><meta property="og:image" content="https://yakami129.github.io/avatars/sleepy.webp"><link rel="canonical" href="https://yakami129.github.io/posts/cat-cursor/"><link rel="icon" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="人类早下班" href="/rss.xml"><link rel="stylesheet" href="/_astro/Layout.kXuWJrRd.css"></head><body id="top"><main><header><a class="logo" href="/" aria-label="人类早下班首页"><img src="/favicon.svg" width="44" height="36" alt="">Yakami</a><div class="links"><a href="/#posts">文章</a><a href="/#work">作品</a></div></header><article><a href="/#posts">← 全部文章</a><h1>把鼠标指针变成一只会喵叫的小猫：Cat Cursor 2.0 官网、国内直链与免费开源版完整安装教程</h1><small>桌面工具 · 2026-12-27<span class="source">整理自公众号「人类先下班」</span></small><p>最近两天，小红书上关于「在屏幕里养只猫」的帖子突然又刷屏了。</p>
+<p>一边是博主 <code>吐司UX</code> 做的手机触控小工具「指尖猫咪」：按住手指小猫就会跟着走跑、拖毛线球它会扑过去追、玩累了自己趴下睡着、点一下就能叫醒，46 秒演示直接拿到 1,783 赞和 1,831 收藏（收藏比超过 1:1），评论区全在许愿改毛色、加仓鼠、加小鸟。</p>
+<p>另一边，桌面端鼻祖 <b>Cat Cursor（猫咪鼠标）</b> 也更新了 2.0，不少搬运帖直接打出标题——<b>「作者宣布免费｜猫咪鼠标 2.0 来了，现在连小企鹅都有了🐧」</b>。</p>
+<blockquote>
+<p><b>先声明一下</b>：这个可爱的小工具<b>不是我开发的</b>——原版作者是海外独立设计师 <b>Bitan Paul</b>（X 账号 <code>bitan_builds</code>），手机端「指尖猫咪」是小红书博主 <code>吐司UX</code> 的致敬作品，后面的开源平替则来自 GitHub 社区开发者。我纯粹是刷到太喜欢、自己实装测了一遍，顺手把大家最容易踩的「免费误会」和完整安装方式整理出来，安利给同样想在工位摸鱼养猫的朋友。</p>
+</blockquote>
+<h2 id="一先帮大家避个坑原版-cat-cursor-20-并不是新用户免费">一、先帮大家避个坑：原版 Cat Cursor 2.0 并不是新用户免费</h2>
+<p>看到评论区不少朋友刚付完 5 美元一脸懵，其实是因为有些搬运帖把官网按钮上的英文看岔了。</p>
+<p>实查原作者官网 <a href="https://catcursor.space">https://catcursor.space</a>，<b>Cat Cursor 2.0</b> 的真实定价规则非常清楚：</p>
+<ol>
+<li><b>本体依然是 5 美元一次买断（无订阅）</b>，支持 Windows、Mac 和 Linux（X11 或 Wayland 下的 KDE/GNOME）。</li>
+<li>官网写着「free」的那一行，原文其实是 <b><code>Already bought it? Get 2.0 free</code></b>——意思是<b>已经买过 1.0 的老用户可以免费升级 2.0</b>，并不是新用户全员免费。</li>
+<li>至于大家最想要的小企鹅，在扩展宠物页 <a href="https://catcursor.space/pets.html">https://catcursor.space/pets.html</a> 里：一共上线了 <b>21 只扩展宠物</b>（含企鹅、水豚、熊猫、老虎、狮子、狼、8 种猫咪、3 种狗、鸭子、青蛙、六角恐龙等），<b>单只 1 美元</b>，全套 21 只打包价 14.70 美元（原价 21 美元，7 折），需要配合 2.0 本体使用。</li>
+</ol>
+<p>顺便替大家查了评论区最关心的隐私问题：官网 2026 年 12 月 26 日更新的隐私页明文声明应用<b>完全离线运行、无账号、无追踪、无广告、不主动联网</b>，仅在内存里实时读取鼠标位置、按键、滚轮和音量键用来触发动画，<b>不读取键盘打字内容</b>。</p>
+<h2 id="二先开声音看效果32-秒实玩演示一定要听猫叫">二、先开声音看效果：32 秒实玩演示（一定要听猫叫！）</h2>
+<p>光看文字可能觉得它只是个静态换肤，但真正让人上头的是它的<b>物理细节和真实音效</b>——慢移散步、快移小跑、左右键拍爪、抱拽毛线球、滚轮蜷成球翻身、狂晃晕倒冒星星、累了自己闭眼冒 <code>Zzz</code> 打呼噜。</p>
+<p>为了方便大家直观感受，我拿原作者公开的免费网页试玩版（<a href="https://cat-cursor-xi.vercel.app/#play">https://cat-cursor-xi.vercel.app/#play</a>）实录剪了一支 32 秒的展示视频，配了轻快可爱的背景音乐，并专门留出了<b>黑猫和橘猫的 4 次真实原声喵叫与结尾呼噜声</b>——记得把音量调大听一听，黑猫和橘猫的叫声连音色都不一样：</p>
+<p><video controls playsinline preload="metadata" poster="/posts/cat-cursor/poster.png" src="/posts/cat-cursor/demo.mp4" aria-label="Cat Cursor 网页试玩，含猫叫和呼噜声"></video></p>
+<h2 id="三保姆级安装教程官网优先--国内直链--免费开源平替">三、保姆级安装教程：官网优先 + 国内直链 + 免费开源平替</h2>
+<p>下面按<b>「优先原作者官网 → 国内直链分流 → GitHub 免费开源平替」</b>的顺序整理了三条上手路径，按自己的设备和需求选就行：</p>
+<h3 id="方式-1原作者官网首选正版windows--mac--linux-全平台">方式 1：原作者官网（首选正版，Windows / Mac / Linux 全平台）</h3>
+<ul>
+<li><b>官网地址</b>：<a href="https://catcursor.space">https://catcursor.space</a></li>
+<li><b>零安装免费在线试玩</b>：<a href="https://cat-cursor-xi.vercel.app/#play">https://cat-cursor-xi.vercel.app/#play</a></li>
+<li><b>扩展宠物商店（小企鹅等 21 只）</b>：<a href="https://catcursor.space/pets.html">https://catcursor.space/pets.html</a></li>
+<li><b>安装步骤</b>：
+<ol>
+<li><b>新用户</b>：在官网 <code>Get it for</code> 区域选 Windows / Mac / Linux，5 美元一次买断后即可下载对应安装包。</li>
+<li><b>已买过 1.0 的老用户</b>：直接点击下方 <code>Already bought it? Get 2.0 free</code>，通过 Polar 订单邮箱免费获取 2.0 更新包。</li>
+<li><b>安装与常用设置</b>：
+<ul>
+<li><b>Windows</b>：双击安装包一路点 <code>Next</code> 到 <code>Finish</code>，从桌面或开始菜单启动 <code>Cat Cursor</code>。</li>
+<li><b>macOS</b>：打开安装包将应用拖进「应用程序（Applications）」后启动。遇到系统安全警告，先核实下载来源和签名。</li>
+<li><b>小技巧</b>：买完扩展宠物后把文件直接拖进软件窗口即可添加；如果觉得 2.0 的阴影渲染不习惯，在选动物界面关掉 <code>shading</code> 就能切回清爽的初版画风。</li>
+</ul>
+</li>
+</ol>
+</li>
+</ul>
+<h3 id="方式-2国内直链下载地址访问海外官网较慢时备用">方式 2：国内直链下载地址（访问海外官网较慢时备用）</h3>
+<ul>
+<li><b>国内下载地址</b>：<a href="https://baow.cn/app/cat">https://baow.cn/app/cat</a>（宝库应用页，收录了 Windows / macOS 的 <code>2.0.1</code> 汉化/新版、<code>0.2.7 / 0.2.8</code> 中文版与 <code>0.1.0</code> 原版直链）</li>
+<li><b>安装步骤与常见拦截处理</b>：
+<ol>
+<li>打开 <a href="https://baow.cn/app/cat">https://baow.cn/app/cat</a>，在下方「版本下载」区按系统选择 <code>Windows</code> 或 <code>macOS</code>，点击对应版本的「直链下载」。</li>
+<li>安装前核实来源和签名。若遇到浏览器或系统安全警告，先停止安装，改从原作者官网下载。</li>
+</ol>
+</li>
+<li><b>安全与版权提示</b>：<code>baow.cn</code> 属于第三方国内分流站点（非作者官方发布渠道），本文未对其托管的每个安装包逐一做验签与查杀核验；安装前请留意系统安全提示，想第一时间收更新并支持原作者创意，仍优先建议走方式 1 官网渠道。</li>
+</ul>
+<h3 id="方式-3github-免费开源桌面平替不想花钱还能看源码">方式 3：GitHub 免费开源桌面平替（不想花钱，还能看源码）</h3>
+<p>如果你只想要一只免费的桌面小猫、又希望源码公开透明，以下是发稿时整理的 4 个社区项目。公开源码不代表允许再分发，请留意各自的许可证。</p>
+<ul>
+<li>
+<p><a href="https://github.com/0xlau/CatCursor">0xlau/CatCursor</a> (v1.0.2)（38 Stars） · macOS 14+ 通用版。MIT 协议 / <b>Apple 公证签名</b>。<b>Mac 省心首选</b>：已过 Apple 公证无「未知开发者」拦截；黑猫/橘猫、拍爪、拖窗口抓握、喵叫</p>
+</li>
+<li>
+<p><a href="https://github.com/brocketdesign/cat-cursor">brocketdesign/cat-cursor</a> (v1.4)（858 Stars） · macOS 14+ / Windows。未声明许可证 / 未公证。<b>多动物玩具党</b>：内置 12 种小动物 + 6 个 Mac 超能力英雄 + 4 种自动玩具（毛线球/发条鼠/羽毛/毛绒鱼）+ 简体中文 + 零权限不联网</p>
+</li>
+<li>
+<p><a href="https://github.com/SpaceX-Vision/CatCursor">SpaceX-Vision/CatCursor</a> (v1.2.0)（176 Stars） · Windows x64 / macOS arm64。MIT 协议 / 未签名。<b>Windows 轻量党</b>：C++20/Win32 重写，作者同机实测约 9.4 MiB 内存、60 FPS，红点精准点击 + 毛线球</p>
+</li>
+<li>
+<p><a href="https://github.com/cxyax/cat-cursor-desktop">cxyax/cat-cursor-desktop</a> (v0.1.0)（19 Stars） · macOS 14+ / Windows。未声明许可证 / 临时签名。简体中文面板，靠近原生菜单栏自动缩至 58% 不挡字，支持跨屏抛毛线球与喵叫</p>
+</li>
+</ul>
+<p><b>以我本机实测安装的 <code>0xlau/CatCursor</code>（Mac Apple 公证版）为例，3 步就能跑起来：</b></p>
+<ol>
+<li>
+<p>打开 <a href="https://github.com/0xlau/CatCursor/releases/latest">https://github.com/0xlau/CatCursor/releases/latest</a>，下载 <code>CatCursor-macOS-universal.dmg</code>（或 <code>.zip</code>）以及同页的 <code>SHA256SUMS</code>。</p>
+</li>
+<li>
+<p>习惯先验包的同学，可以在终端跑一行核对哈希：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="sh"><code><span class="line"><span style="color:#B392F0">grep</span><span style="color:#9ECBFF"> 'CatCursor-macOS-universal'</span><span style="color:#9ECBFF"> SHA256SUMS</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> shasum</span><span style="color:#79B8FF"> -a</span><span style="color:#79B8FF"> 256</span><span style="color:#79B8FF"> -c</span><span style="color:#9ECBFF"> -</span></span></code></pre>
+</li>
+<li>
+<p>把 <code>Cat Cursor.app</code> 拖进「应用程序」双击打开——菜单栏右上角会出现一只小猫图标（不占 Dock 栏），点它就能切黑猫/橘猫、调大小、开关音效或随时退出。</p>
+</li>
+</ol>
+<ul>
+<li><b>顺手测了下资源占用和安全性</b>：我把这版装在 Mac 上实跑了约 6 分钟并采样两次，<b>CPU 占用 4.6%–4.8%，内存约 66.5 MB</b>，且已通过 <code>codesign</code> 与 Apple 公证（<code>Notarized Developer ID</code>），同一时刻两次网络快照均未发现活跃 IP 连接（注：仅代表采样瞬间情况），日常挂在桌面上挺轻巧安心。</li>
+<li><i>（如果是 <code>brocketdesign/cat-cursor</code>，随时开启/暂停的快捷键是 <code>Control + Option + Command + C</code>。）</i></li>
+</ul>
+<blockquote>
+<p><b>版权边界说明</b>：原作者 Bitan 在官网页脚写明 Cat Cursor 的名称、美术、动画与代码版权归原作者所有，未经书面许可不可复制、转售或分发。社区开源项目的 MIT 协议仅覆盖社区作者自写的桌面端壳子代码，个人体验或学习实现没问题，切勿拿去二次打包售卖或再分发。</p>
+</blockquote>
+<h2 id="四为什么这种没啥实际用处的小猫能让人收藏比破-11">四、为什么这种「没啥实际用处」的小猫能让人收藏比破 1:1？</h2>
+<p>按「效率工具」标准看，不管是原版 Cat Cursor 还是手机端「指尖猫咪」，既不能帮你写代码，也不能帮你少开一场会。但大家依然疯狂点赞收藏，其实就赢在三点细节上：</p>
+<ol>
+<li><b>每一下操作都有活物般的物理反馈</b>：从慢走到疾跑、拍爪、扑毛线球、摇晃晕倒再到打盹呼噜，完整状态机让屏幕瞬间有了陪伴感。</li>
+<li><b>声音把图标变成了真正的「电子宠物」</b>：平时安静不打扰，点出清脆的「喵」声和睡着后的呼噜声，治愈感直接拉满。</li>
+<li><b>跨端玩出新花样</b>：电脑上有鼠标追逐，手机上有 <code>吐司UX</code> 改编的「指尖猫咪」触控交互，摸鱼解压随时都能来两下。</li>
+</ol>
+<h2 id="写在最后">写在最后</h2>
+<p>想先零成本体验一下的朋友，直接去官方免费网页版 <a href="https://cat-cursor-xi.vercel.app/#play">https://cat-cursor-xi.vercel.app/#play</a> 听两声猫叫就行；想装到电脑常驻，支持正版优先去官网 <a href="https://catcursor.space">https://catcursor.space</a>，访问慢可以看看国内直链 <a href="https://baow.cn/app/cat">https://baow.cn/app/cat</a>，想用免费开源 Mac 版推荐 <code>0xlau/CatCursor</code> 或 <code>brocketdesign/cat-cursor</code>。</p>
+<p><b>下载任何桌面小工具前，顺手核一眼官网来源、文件校验和系统签名——屏幕上的猫可以随便卖萌，装进电脑的程序记得先过安检。</b></p>
+<a href="/#posts">← 全部文章</a></article><footer><small>联系与订阅　/　ELSEWHERE</small><a href="https://github.com/yakami129" aria-label="Yakami 的 GitHub"><b>GitHub</b> @yakami129<span>↗</span></a><a href="/rss.xml"><b>RSS</b> 订阅文章<span>↗</span></a><div>© 2026 人类早下班<a href="#top">回到顶部 ↑</a></div></footer></main></body></html>

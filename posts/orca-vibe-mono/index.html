@@ -1,0 +1,130 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Orca + vibe-mono：零基础搭建一支 AI 研发团队 · 人类早下班</title><meta name="description" content="从创建项目 Bot 到修复一次搜索体验，看看怎样分工、确认原型，再用独立测试守住旧功能。"><meta name="author" content="Yakami"><meta property="og:title" content="Orca + vibe-mono：零基础搭建一支 AI 研发团队 · 人类早下班"><meta property="og:description" content="从创建项目 Bot 到修复一次搜索体验，看看怎样分工、确认原型，再用独立测试守住旧功能。"><meta property="og:type" content="article"><meta property="og:url" content="https://yakami129.github.io/posts/orca-vibe-mono/"><meta property="og:image" content="https://yakami129.github.io/avatars/sleepy.webp"><link rel="canonical" href="https://yakami129.github.io/posts/orca-vibe-mono/"><link rel="icon" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="人类早下班" href="/rss.xml"><link rel="stylesheet" href="/_astro/Layout.kXuWJrRd.css"></head><body id="top"><main><header><a class="logo" href="/" aria-label="人类早下班首页"><img src="/favicon.svg" width="44" height="36" alt="">Yakami</a><div class="links"><a href="/#posts">文章</a><a href="/#work">作品</a></div></header><article><a href="/#posts">← 全部文章</a><h1>Orca + vibe-mono：零基础搭建一支 AI 研发团队</h1><small>从 0 到产品 · 2026-12-26<span class="source">整理自公众号「人类先下班」</span></small><p>让零基础用户，也能借助 AI 开发可持续维护的复杂软件。</p>
+<p>一个项目一个 Bot，让 AI 自主管理研发任务。</p>
+<h2 id="01-为什么你的-ai-产品只能算-demo">01 为什么你的 AI 产品只能算 Demo？</h2>
+<p>我发现现在 AI 写代码已经很简单了，但很多小白做出来的东西只能算 Demo，后续迭代很容易把之前的功能改坏。</p>
+<p>用 Codex 或者 Claude Code 从零开发一个产品，已经不是什么特别困难的事情了。但当产品的功能越来越多，我们怎么保证每次增加新功能的时候，不会影响之前已经实现的功能？</p>
+<p>如果每次修改完，都需要自己重新检查一遍整个产品，那么随着产品越来越复杂，验收的成本也会越来越高。</p>
+<p>最近我参考了 Manus-mono 的工程最佳实践，做了一套面向非研发用户的 AI 研发工作空间，叫作 vibe-mono。</p>
+<p>Manus-mono 给我最大的启发是统一研发工作空间，把各个仓库、研发规范、Skills 和质量验证串起来，让 AI 按照工程化的方式开发。</p>
+<p>我希望把这种工程实践应用到 Vibe Coding 场景中，再结合最近比较火的 Orca，让普通人也能搭建一支属于自己的 AI 研发团队。</p>
+<p><img src="/posts/orca-vibe-mono/01.png" alt="从 Demo 到持续迭代"></p>
+<h2 id="02-一个-bot-就是一支研发团队">02 一个 Bot 就是一支研发团队</h2>
+<p>我认为 Orca 最值得关注的能力，其实是它的 Bot。</p>
+<p>在使用 Orca 的时候，我们不一定需要创建很多个固定职责的 Bot，比如产品经理、设计师、前端开发、后端开发、测试工程师。</p>
+<p>我的使用方式更倾向于按照项目来划分，每个 Bot 负责一个项目的完整研发流程。</p>
+<p>如果你同时维护两三个产品，基本上只需要创建两三个 Bot 就够了。</p>
+<p><b>因为一个 Bot 可以自己去安排 Work 干活。</b></p>
+<p><img src="/posts/orca-vibe-mono/02.png" alt="一个项目，一个 Bot"></p>
+<p>这里需要区分两个概念：Bot 是长期负责一个项目的负责人，与你沟通需求、管理项目上下文、拆解任务、安排 Work，并跟进最终的交付结果。Work 是根据当前任务创建的执行工作，可以负责项目分析、原型设计、功能开发或者测试验证。</p>
+<p>比如，我想给自己的产品增加一个新功能，我只需要找到这个项目对应的 Bot，告诉它我的想法。</p>
+<p>Bot 会通过采访的方式跟我确认需求，等方案确定之后，它自己去拆分任务，判断哪些任务可以并行执行，哪些任务存在依赖关系，然后安排对应的 Work 去干活。</p>
+<p>Orca 可以通过 Git Worktree 为不同的开发任务提供独立的工作目录，避免多个 Agent 在同一个目录下同时修改代码。当然，最终集成时仍然需要处理可能出现的代码冲突。</p>
+<p><img src="/posts/orca-vibe-mono/03.png" alt="Bot 自己安排 Work"></p>
+<p>整个过程中，我不需要自己创建多个 Agent 会话，也不需要一个个告诉它们应该做什么，更不需要在多个会话之间来回同步进度。</p>
+<p>我只需要和 Bot 对话，确认关键决策，最后验收结果。</p>
+<p>这也是我认为 Orca 对普通用户最有价值的地方：它不仅可以让多个 AI 帮你干活，还可以让 AI 自己去管理这些工作。</p>
+<p>不过，Bot 能够安排多个 Work，并不代表这些 Work 就能够稳定地交付软件。这就需要一套统一的研发规范。</p>
+<h2 id="03-给-ai-团队建立研发规范">03 给 AI 团队建立研发规范</h2>
+<h3 id="统一研发工作空间">统一研发工作空间</h3>
+<p>vibe-mono 是我参考 Manus-mono 工程最佳实践做的一套研发工作空间。</p>
+<p>Manus-mono 中我最喜欢的几个设计是统一工作空间、多仓库管理，以及统一的 Skills 和工程规范。</p>
+<p>我只需要在一个工作空间里，就可以管理多个项目相关的事情，而不需要频繁切换到不同的仓库，重新告诉 AI 项目的背景和研发要求。</p>
+<p>vibe-mono 延续了这个思路，并针对非研发用户做了一些简化。目前 V0.1 模板包含业务代码仓库、独立验收仓库、产品文档、Skills、Hooks 和治理脚本，以及验收报告。</p>
+<p><img src="/posts/orca-vibe-mono/04.png" alt="统一研发工作空间"></p>
+<h3 id="用六个-skills-串起研发流程">用六个 Skills 串起研发流程</h3>
+<p>我在 vibe-mono 中设计了六个核心 Skills，分别对应软件开发过程中的不同阶段。</p>
+<p><img src="/posts/orca-vibe-mono/05.png" alt="六个 Skills"></p>
+<p>setup 初始化工作空间、检查环境、接入项目；shape 采访用户、梳理需求、生成交互原型；build 根据确认后的方案开发功能；verify 执行独立验收、生成测试报告；ship 检查发布条件、确认上线；rollback 必要时恢复到之前的安全版本。</p>
+<p>结合 Orca 的 Bot 使用时，我并不希望用户去学习这六个指令。这些 Skills 更重要的作用是告诉 Bot，面对不同的研发任务时，应该按照什么流程去执行，以及应该交付什么样的结果。</p>
+<p>比如用户提出一个新需求，Bot 可以按照 shape 的规范完成需求采访和原型设计。用户确认方案之后，再安排 Work 按照 build 的规范开发，最后通过 verify 完成验收。</p>
+<h3 id="把业务代码和测试用例分开">把业务代码和测试用例分开</h3>
+<p>在 vibe-mono 中，还有一个我认为非常重要的设计，就是业务代码和 E2E 测试用例独立管理。</p>
+<p>业务代码存放在 repos/app/，验收脚本存放在 repos/e2e/，两者是独立的 Git 仓库。</p>
+<p>为什么要这么做？因为我不希望 AI 在开发过程中，为了让测试通过，去修改原本已经正确的测试用例。</p>
+<p><b>不能让 AI 既当运动员，又当裁判。</b></p>
+<p>vibe-mono 会对已经确认的旧测试用例进行锁定，开发过程中不允许随意修改或者删除。如果产品行为确实发生了变化，需要调整验收标准，那么测试用例的修改也需要经过单独的审查和授权。</p>
+<p><img src="/posts/orca-vibe-mono/06.png" alt="业务代码与独立验收"></p>
+<p>Orca 负责让 Bot 自己安排 Work 干活，vibe-mono 则负责让这些 Work 按照工程化的方式干活。</p>
+<h2 id="04-如何搭建自己的项目-bot">04 如何搭建自己的项目 Bot？</h2>
+<p>如果你已经有一个通过 Vibe Coding 开发的项目，或者正准备开发自己的第一个产品，可以尝试下面的方式。</p>
+<h3 id="第一步下载-orca">第一步：下载 Orca</h3>
+<p>安装 Orca，并准备好一个可用的 Coding Agent，比如 Codex 或 Claude Code。Orca 作为 Agent 的管理工具，实际的代码开发仍然需要依赖你所使用的 Coding Agent。</p>
+<p>从 <a href="https://orca.dev/download">Orca 官网</a> 下载对应系统的桌面版。打开「设置 → 智能体」，这次演示选择「聊天」。</p>
+<p><img src="/posts/orca-vibe-mono/07.png" alt="Orca 支持在聊天窗口或终端里使用 Coding Agent。"></p>
+<h3 id="第二步创建一个项目-bot">第二步：创建一个项目 Bot</h3>
+<p>按照自己的项目创建一个 Bot。比如我有一个 Norma AI OS 项目，那么我就可以创建一个专门负责 Norma AI OS 研发工作的 Bot。这个 Bot 负责整个项目，而不是只负责某一种具体的研发任务。</p>
+<p>点左侧 Bots 旁边的「＋」，选择「新建 bot」。在「身份」里写清楚它负责哪个产品、可以自己做哪些事、什么时候需要先问你。</p>
+<p><img src="/posts/orca-vibe-mono/08.png" alt="示例项目的 Bot 负责需求采访、任务拆解、安排 Work 和验收。"></p>
+<p><img src="/posts/orca-vibe-mono/09.png" alt="这次选用本机 Codex，权限设为「请求批准」。确认后，点击「创建」。"></p>
+<h3 id="第三步让-bot-帮你初始化工作空间">第三步：让 Bot 帮你初始化工作空间</h3>
+<p>把 vibe-mono 的 GitHub 地址直接发给 Bot：<a href="https://github.com/yakami129/vibe-mono">https://github.com/yakami129/vibe-mono</a></p>
+<p>你可以尝试使用下面这段初始化提示词：</p>
+<blockquote>
+<p>请参考 vibe-mono 的工程实践，帮助我搭建一个属于自己的 AI 研发工作空间。<a href="https://github.com/yakami129/vibe-mono">https://github.com/yakami129/vibe-mono</a></p>
+</blockquote>
+<blockquote>
+<p>先阅读仓库中的 README、<code>AGENTS.md</code> 和相关 Skills，通过采访的方式了解我的项目和需求。</p>
+</blockquote>
+<blockquote>
+<p>帮我检查并初始化研发环境，接入已有项目或者创建新项目，建立独立的验收测试仓库。</p>
+</blockquote>
+<blockquote>
+<p>后续你作为这个项目的研发负责人，根据需求自行拆解任务、安排 Work、跟踪进度，并按照工作空间的研发规范完成开发和质量验证。</p>
+</blockquote>
+<blockquote>
+<p>我只参与需求确认、原型审查、关键决策和最终验收。涉及账号授权、生产发布等需要我本人确认的操作，请先征求我的同意。</p>
+</blockquote>
+<p>vibe-mono 的 setup Skill 会先检查项目环境，区分哪些事情 AI 可以自己完成，哪些事情必须由用户本人处理。</p>
+<p>如果你已经有一个项目，可以让 AI 帮你接入现有代码，并根据已有功能整理产品行为清单，建立初始验收护栏。</p>
+<p>涉及账号登录、环境安装或者授权的问题，再由 Bot 告诉你具体需要做什么。</p>
+<p>我的目标是尽量减少用户搭建研发环境的成本，而不是让用户先学习一堆 Git、测试框架和工程配置知识，才能开始开发自己的产品。</p>
+<p>这次演示用的是一份独立的 vibe-mono 模板。把模板目录作为文件夹项目加入 Orca 后，Bot 先安排了一个 Work 做只读体检，接着问了三个问题。</p>
+<p><img src="/posts/orca-vibe-mono/10.png" alt="要做什么产品？第一版给谁用？技术选型有没有偏好？"></p>
+<p>这次只搭建本地示例工程，暂不开发页面。确认范围并允许写入后，Bot 把初始化交给刚才做体检的 Work，建好业务仓和验收仓，再做一次检查。</p>
+<p><img src="/posts/orca-vibe-mono/11.png" alt="复检 7 项通过、3 项警告。初始护栏锁校验通过，目前还没有验收用例。"></p>
+<h2 id="05-让-bot-自己完成一个需求">05 让 Bot 自己完成一个需求</h2>
+<p>我目前在自己的开源项目 Norma AI OS 中进行了这方面的实践。</p>
+<p>项目地址：<a href="https://github.com/multisoul-ai/Norma-AI-OS">https://github.com/multisoul-ai/Norma-AI-OS</a></p>
+<p>Norma AI OS 是一个面向 Vibe Coding 的 macOS AI 工作空间，也是我用来实践 AI 研发方式的实际项目。</p>
+<p>有一次我在 Norma 里搜索工作空间，名字输错了一个字，结果一个都没搜到。我想清空搜索词重新输入，界面却只有一个新建工作空间的入口。</p>
+<p><img src="/posts/orca-vibe-mono/12.png" alt="开发前：搜索无结果时，只有新建入口"></p>
+<p>我把这个需求交给了 Orca 里的 Norma 项目负责人。Bot 没有直接去改代码，而是先和我确认了几个交互上的问题：什么时候显示清空按钮？之前的关闭和新建操作要不要保留？</p>
+<p>我希望保留原来的操作习惯，只在没有搜索结果时加一个清空入口。Bot 根据我们聊好的内容做了一个可点击的高保真原型。</p>
+<p><img src="/posts/orca-vibe-mono/13.png" alt="确认后的高保真原型（示例数据）"></p>
+<p>我确认了原型，就让它继续开发了。整个过程不需要我去关心技术实现。</p>
+<h3 id="谁来安排-work">谁来安排 Work？</h3>
+<p>这是我觉得 Orca 最有价值的地方。<b>一个 Bot 就可以自己去安排多个 Work 干活。</b></p>
+<p>方案确认之后，Norma 项目负责人自己拆好了任务。它安排一个 Work 去修改搜索功能，同时安排另一个 Work 准备独立的验收用例。两个任务各自在独立的工作空间里执行，不用互相等。</p>
+<p>等开发和验收准备都完成了，Bot 又安排其他 Work 去跑验证。期间的任务依赖、执行顺序和并行协作，都不需要我手动协调。</p>
+<p>这次需求一共创建了 7 个 Work，Bot 发起了 8 次调度，最多有 2 个 Work 同时在跑。<b>我没有手动派过一次 Work。</b></p>
+<p>所以我更倾向于按项目来划分 Bot。一个 Bot 负责一个项目的完整研发流程。如果我手上有两三个项目，基本上只需要两三个项目 Bot 就够了。</p>
+<p>这次迭代仍在验收中。</p>
+<h2 id="06-如何放心地把任务交给-ai">06 如何放心地把任务交给 AI？</h2>
+<p>我希望这套研发方式能够解决两个问题：降低方案审查的信息熵，以及降低用户的验收成本。</p>
+<h3 id="低信息熵的方案审查">低信息熵的方案审查</h3>
+<p>对于非研发用户来说，审查方案时主要确认三件事情：产品行为是否符合预期，用户的交互流程是否合理，高保真原型是不是自己想要的效果。</p>
+<p>至于使用什么技术框架、怎么设计数据库、代码如何组织，这些技术实现细节不应该成为用户每次确认需求时的负担。</p>
+<p>在 vibe-mono 的 shape Skill 中，会先通过少量问题收敛需求，再将需求整理成可以实际核对的产品行为，并根据改动类型生成交互原型或者界面方案。</p>
+<p>我希望用户在 AI 写代码之前，就能够直观地确认最终要做出来的东西，而不是等 AI 把代码写完之后，再发现它理解错了需求。</p>
+<p><img src="/posts/orca-vibe-mono/16.png" alt="低信息熵的方案审查"></p>
+<h3 id="降低重复验收的成本">降低重复验收的成本</h3>
+<p>假设一个产品已经有十个功能，现在需要增加第十一个功能。我不希望每次开发完成之后，都要由用户亲自把前面十个功能重新测试一遍。</p>
+<p>这就是为什么需要独立的 E2E 测试。</p>
+<p>我的设计思路是将测试分成不同层次：第一层是开发完成后的快速检查，以及自动执行核心业务流程的冒烟测试，尽早发现主要功能有没有被改坏。第二层是在重要的质量门禁节点执行更完整的 E2E 回归测试。</p>
+<p>不需要每次修改都执行成本较高的全量 E2E，但需要有一个地方专门管理核心业务流程的冒烟用例。</p>
+<p>目前 vibe-mono V0.1 已经提供了构建快检、独立验收和发布后的基础冒烟检查。开发完成后自动执行核心业务流程冒烟，是接下来需要进一步完善的部分。</p>
+<p><img src="/posts/orca-vibe-mono/17.png" alt="分层验证与发布"></p>
+<p>另外，vibe-mono 在发布之前还会检查当前业务代码的源码指纹，确认它与最近一次通过的验收报告对应的是同一份代码。</p>
+<p>如果验收通过之后，AI 又修改了业务代码，那么之前的验收报告就不能直接作为本次发布的依据，需要重新进行验证。最后，生产发布仍然需要用户本人确认。</p>
+<h2 id="写在最后">写在最后</h2>
+<p>AI 写代码已经变得很简单了，但如何让 AI 按照工程化的方式持续开发软件，仍然是一个值得研究的问题。</p>
+<p>我希望通过 Orca 和 vibe-mono 的结合，让普通用户只需要管理少量项目 Bot。</p>
+<p>Bot 自己去安排 Work 干活，研发工作空间负责提供统一的工程规范和质量保障。</p>
+<p>用户只需要提出自己的想法、确认产品方案，以及验收最终结果，而不需要把大量时间花在管理 AI 和反复测试旧功能上。</p>
+<p>这也是我目前在探索的 AI 研发方式。</p>
+<h2 id="相关资料">相关资料</h2>
+<p><a href="https://github.com/yakami129/vibe-mono">https://github.com/yakami129/vibe-mono</a></p>
+<p><a href="https://github.com/multisoul-ai/Norma-AI-OS">https://github.com/multisoul-ai/Norma-AI-OS</a></p>
+<p><a href="https://mp.weixin.qq.com/s/I_hNNAf7LFBf5nJ0rEJHig">延伸阅读（微信）</a></p>
+<p>这里是人类先下班，分享 AI Coding、独立开发，以及我在 AI 研发过程中积累的实践经验。</p>
+<a href="/#posts">← 全部文章</a></article><footer><small>联系与订阅　/　ELSEWHERE</small><a href="https://github.com/yakami129" aria-label="Yakami 的 GitHub"><b>GitHub</b> @yakami129<span>↗</span></a><a href="/rss.xml"><b>RSS</b> 订阅文章<span>↗</span></a><div>© 2026 人类早下班<a href="#top">回到顶部 ↑</a></div></footer></main></body></html>
