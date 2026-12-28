@@ -1,0 +1,50 @@
+<svg viewBox="0 0 340 365" fill="none" stroke="#201f1d" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<defs><pattern id="stripe" width="4" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><path d="M1 0v6" stroke-width="1.1"/></pattern>
+<filter id="ink" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".08" numOctaves="3" seed="4" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+<g filter="url(#ink)">
+<path d="M43 343q127 2 284-1m-223 6h51m102-1h27" stroke-width="1.4"/>
+<path fill="url(#stripe)" stroke="none" d="M63 343q-11-13 89-13t78 11zM218 341q24-12 97-8l-2 9z"/>
+<path d="M199 210q64-21 28 42t40 47" stroke-width="3"/>
+<path d="M175 170q37-7 39 7l2 63q-3 15-41 13Z" fill="#ffd24a"/>
+<path d="M201 176v70m4-38 9-2m-8 9 8-2" stroke-width="1.7"/>
+<path fill="#fffefa" d="M95 234l-9 65 36 6 11-38 13 38 37-1-2-71Z"/>
+<path d="M104 269q-5 14-3 20m47-32-14 10m38 6 3 19M90 284l33 6m23-2 34-2" stroke-width="1.6"/>
+<path fill="#fff" d="M86 297l37 5-1 31q-6 16-59 6-13-15 21-23ZM145 302l38-4 4 17q27 4 20 24-12 6-60 1Z"/>
+<path fill="#ffd034" d="M86 297l37 5-1 9-38-4ZM145 302l38-4 2 10-40 4Z"/>
+<path d="M65 332q18 4 55 2m28-1 58-1M79 320l8 6m-2-9 8 7m88-5 7-3m-6 9 9-5" stroke-width="2"/>
+<path d="M107 162q-8 20-48 13l-5 30c14 11 32 8 41 4l-5 34q17 15 95 4l-4-66-15-16" fill="#fffefa"/>
+<path d="M93 207l7-11m-26-15-5 28m-6-32-4 29m74-17-2 55M92 232q45 7 89 2" stroke-width="1.8"/>
+<path d="M91 234q34 5 91 2v11q-63 10-92-4z" fill="url(#stripe)"/>
+<rect x="119" y="232" width="23" height="16" rx="3" fill="#ffd033"/>
+<path d="M179 178q20 8 23 52l-27 4-12-31" fill="#fffefa"/>
+<path d="M173 224l28-5 2 10-28 6Z" fill="#ffd433"/>
+<path d="M177 234q-12 19 1 17 16 17 24-3 4-10 0-19Z" fill="white"/>
+<path d="M186 241q-1 7-8 10m-88-86q23 38 90 10" />
+<path fill="#ffd339" d="M60 175l-7 32-12-4 7-32Z"/>
+<path fill="white" d="M47 174q-12-24-19-17-4 3 2 15l-25-2q-9 6 2 10l13 3q-10 4-4 11 6 10 26 7Z"/>
+<path d="m20 183 8 1m-12 9 10-1" stroke-width="1.8"/>
+<ellipse cx="151" cy="211" rx="10" ry="10" fill="#ffd42e"/><path d="M141 208q-16 19 14 4 18-10 6-9" stroke-width="1.9"/>
+<path d="M92 161q35 18 94 1l-4 17q-59 20-89-2Z" fill="#292824"/>
+<g class="helmet">
+<path d="M180 44l17-31" /><circle cx="198" cy="12" r="7" fill="#ffcf27"/>
+<ellipse cx="46" cy="99" rx="13" ry="22" fill="#ffd037"/>
+<path d="M43 104C36 5 175-11 210 66Q250 170 132 175 49 178 43 104Z" fill="#fffef8"/>
+<path d="M59 119C70 168 183 170 203 119q-16 53-77 49t-67-49" stroke="none" fill="url(#stripe)"/>
+<path d="M53 109Q51 51 119 49q79-1 74 60-4 50-70 48-65 1-70-48Z" fill="#252523"/>
+<path d="M61 108Q57 62 119 60q68 0 65 47-3 43-61 43-53 1-62-42Z" fill="#fff2db"/>
+<path d="M61 109Q58 56 125 60q64 3 58 55-24-5-34-35-8 18-34 27l8-24q-8 18-34 22l4-16-30 29Z" fill="#ffcd28" stroke-width="2.1"/>
+<path d="M72 60q10-14 28-16m8-2 6-1" stroke="#fff" stroke-width="5"/>
+<path d="M76 123l-5 6m11-5-4 6m79-4-5 7m12-6-5 6" stroke="#ff986b" stroke-width="3"/>
+<g class="eyes" fill="#211e1d"><ellipse cx="91" cy="116" rx="3.6" ry="6"/><ellipse cx="144" cy="116" rx="3.6" ry="6"/></g>
+<path class="shut" d="m84 117 12 1m42 1 12-2" stroke-width="4"/>
+<path d="M111 131q5 6 12-1" stroke-width="2.2"/>
+<rect x="199" y="80" width="29" height="50" rx="13" fill="#ffd535"/><path d="M208 84v41m12-32v22" stroke-width="1.6"/>
+</g>
+<g class="bot">
+<path d="M238 326q-8 18 8 16 13 1 14-16m22 1q-5 16 7 15 12 0 11-19" fill="#fff"/>
+<path d="M218 303q0-32 47-33 51-5 51 36 0 29-48 27t-50-30" fill="#ffd33a"/>
+<rect x="227" y="286" width="64" height="30" rx="14" fill="#222"/>
+<path d="M244 297v8m20-8v8" stroke="#fff" stroke-width="5"/>
+<path d="M258 270l-7-14m50 44h6m-6 5h5"/><circle cx="250" cy="254" r="5" fill="#ffd33a"/>
+</g>
+<g stroke-width="2" class="shine"><path d="M277 126q2 22 16 22-14 1-16 22-1-20-15-22 15 0 15-22Z" fill="#ffcf24"/><path d="M297 119v17m-8-8h16M32 38l-9-16m-6 33L3 48"/></g></g></svg>
