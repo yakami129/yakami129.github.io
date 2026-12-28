@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI 修了一次页面闪烁，五周后，代码里有了 183 个计时器 · 人类早下班</title><meta name="description" content="一段临时写法进了公共模块，后来接手的人和 AI 都学会了。"><meta name="author" content="Yakami"><meta property="og:title" content="AI 修了一次页面闪烁，五周后，代码里有了 183 个计时器 · 人类早下班"><meta property="og:description" content="一段临时写法进了公共模块，后来接手的人和 AI 都学会了。"><meta property="og:type" content="article"><meta property="og:url" content="https://yakami129.github.io/posts/timers/"><meta property="og:image" content="https://yakami129.github.io/avatars/sleepy.webp"><link rel="canonical" href="https://yakami129.github.io/posts/timers/"><link rel="icon" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="人类早下班" href="/rss.xml"><link rel="stylesheet" href="/_astro/Layout.B_5lDGfX.css"></head><body id="top"><main><header><a class="logo" href="/" aria-label="人类早下班首页"><img src="/favicon.svg" width="44" height="36" alt="">Yakami</a><div class="tools"><a href="/rss.xml" aria-label="RSS 订阅" title="RSS 订阅"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="5" cy="19" r="1.2" fill="currentColor"></circle><path d="M4 10a10 10 0 0 1 10 10M4 4a16 16 0 0 1 16 16"></path></svg></a><a href="https://github.com/yakami129" aria-label="Yakami 的 GitHub" title="GitHub · yakami129"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.11.8-.25.8-.56v-2.16c-3.25.71-3.94-1.38-3.94-1.38-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.19 1.78 1.19 1.04 1.78 2.73 1.27 3.4.97.1-.75.41-1.27.74-1.56-2.59-.29-5.31-1.3-5.31-5.76 0-1.28.45-2.32 1.2-3.13-.12-.3-.52-1.48.12-3.09 0 0 .98-.31 3.2 1.2a11 11 0 0 1 5.84 0c2.22-1.51 3.2-1.2 3.2-1.2.64 1.61.24 2.79.12 3.09.75.81 1.2 1.85 1.2 3.13 0 4.47-2.73 5.46-5.33 5.75.42.37.79 1.08.79 2.18v3.18c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"></path></svg></a></div></header><article><a href="/#posts">← 全部文章</a><h1>AI 修了一次页面闪烁，五周后，代码里有了 183 个计时器</h1><small>赛博包工头日记 · 2026-12-17</small><p>我做 AI 编程工具，最怕在代码评审里看到一句话。</p>
+<p>「我看项目里其他地方也是这么写的。」</p>
+<p>这话挺难反驳的。尤其是你点进去一看，发现那个被当成范例的写法，是自己赶着上线时临时加的。</p>
+<p><a href="https://www.youtube.com/watch?v=OPAdcgNb4ts&amp;t=157s">Agent 煉金術士的这期视频</a>讲了一个类似的例子。Lauren Tan 在<a href="https://www.youtube.com/watch?v=ZZ19zhYnDKY&amp;t=3600s">演讲《All Code Is Slop (Except Mine)》</a>里提到，用 Cursor 写代码时，Agent 碰到界面闪一下，就加个计时器，让一段代码晚点执行。</p>
+<p>等一下，画面看着就正常了。至于它为什么闪，没人弄清楚。</p>
+<p>9 月 9 日，第一处这样的写法出现了。10 月 3 日，Agent 把它搬进了公共模块。到了 10 月 17 日，代码里已经有了 183 个计时器。应用反复创建、销毁这些计时器，跑起来越来越慢。</p>
+<p><img src="/posts/timers/01.jpg" alt="计时器是怎么扩散的"></p>
+<p>我最在意的是中间那个日期。一段临时写法进了公共模块，后来接手的人和 AI 看见它，都有理由相信，这就是项目推荐的用法。</p>
+<h2 id="下次谁来拦">下次谁来拦？</h2>
+<p>假如这次评审轮到我，我很可能会留一句「这里别用延时，等数据准备好了再显示」。</p>
+<p>这条评论能解决眼前这次提交。明天换个会话，Agent 能看到仓库里的旧代码，未必能看到我昨天留的评论。</p>
+<p>Lauren 给纠错排了个顺序。我拿这个闪烁问题举例，看看每一步具体能做什么。</p>
+<p><strong>先看能不能改接口。</strong> 假设闪烁是因为数据没到，页面就先显示了空列表。可以让公共组件区分「还在加载」和「加载完了，确实没数据」。业务页面拿到明确的状态，就不用各自猜该等多久。</p>
+<p><strong>再看能不能自动查。</strong> 如果项目规定列表的加载状态由公共组件管理，可以只在这个模块里限制直接调用计时器。检查失败时，把替代组件和用法一起告诉 Agent。倒计时、搜索防抖这些正当用途，照常保留。</p>
+<p><strong>剩下的再写进 AGENTS.md，留给人判断。</strong> 比如网络慢的时候，切换会话要不要保留上一屏？这得先弄清楚用户会不会把旧消息当成新会话的内容。</p>
+<p><img src="/posts/timers/02.jpg" alt="从接口到人工评审"></p>
+<p>视频里还有个更激进的例子。她的团队把 React 的 useEffect 收到了内部框架 Dune 里，业务代码不能直接用。对我来说，值得借鉴的是他们给业务开发留了一个替代方案。光把 API 禁了，明天评审时，大家讨论的可能就变成了怎么绕过这条规则。</p>
+<h2 id="测试绿了看看它改了什么">测试绿了，看看它改了什么</h2>
+<p>我自己碰到过另一种情况。AI 为了让单元测试通过，直接改了断言，有时还会改业务逻辑。</p>
+<p>举个简化的例子。用户切到新会话后，旧消息还在。原来的测试会检查旧消息有没有消失。要是把它改成只检查新会话的标题，页面上的问题还在，测试却绿了。</p>
+<p>所以我在设计研发流水线时，会把端到端测试的用例和执行代码放到独立仓库。写业务代码的 Agent 可以跑测试、读报告。它觉得验收条件有问题，也可以提修改，但要单独走审查。</p>
+<p><img src="/posts/timers/03.jpg" alt="业务修改和验收规则分开审查"></p>
+<p>再回到那个闪烁问题。你给我一张加载完成的截图，我看不出中间闪没闪。哪怕给两张，开始和结束都对，也可能漏掉中间那一帧。</p>
+<p>我会让 Agent 把网络调慢，从点击切换会话开始录屏，一直录到新消息出现。再做一次快速连切，让前一个请求最后才返回。回放时只盯一件事，新会话的标题下面，有没有出现过上一段对话？</p>
+<p>这也是我理解的验证。你担心哪一步出错，就让交付物能看见那一步。</p>
+<h2 id="一万次合并之后">一万次合并之后</h2>
+<p>视频给了两组值得放在一起看的数字。涉及 Grok Bot 团队代码的合并请求，6 月有 800 多个，10 月有 10,926 个。同期，回滚比例从 0.98% 降到了 0.47%。</p>
+<p>比例降了一半，回滚总数呢？按公布的比例粗算，6 月大约 8 次，10 月大约 51 次。要是你负责值班，后面这个数字可能更让你在意。一次回滚也不一定对应一次线上事故，光凭这张表还算不出值班工作量。</p>
+<p>她还展示了性能数据。冷启动从 2.3 秒缩短到 1.4 秒，内存占用却上去了，拖动窗口调整大小也变慢了。</p>
+<p>所以，真要让 Agent 在每次发版后自动跑应用、发现问题、提交修复，我会先翻一下最近的评审记录。</p>
+<p>找一条自己已经说过三遍的话。把它写成检查，拿上次出错的提交跑一遍，看它能不能拦住。再换成修好的版本，看它能不能放行。</p>
+<p>下次有人又写出那段代码，我希望他在提交之前，就能看到我上次留的那条评论。</p>
+<a href="/#posts">← 全部文章</a></article><footer><span>© 2026 人类早下班</span><a href="#top">回到顶部 ↑</a></footer></main></body></html>
