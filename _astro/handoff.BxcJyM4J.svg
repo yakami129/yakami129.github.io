@@ -41,27 +41,61 @@
 </g>
 <g class="cat" transform="translate(5 0)" fill="#17161f" stroke="#17161f" stroke-width="2">
   <path class="tail" d="M294 327C323 323 311 298 317 283Q320 274 326 277C332 280 327 285 326 291 323 312 326 335 295 337Z"/>
-  <path d="M238 296Q248 281 276 285C302 287 309 312 303 328Q301 341 288 341H274Q265 340 274 333L269 330 267 339Q265 343 251 341Q245 339 250 333L251 326Q235 320 238 296Z"/>
-  <path d="M284 310q-10 4-6 17l-6 5m-9-9 1 9m-9 6v3m31-3v3" stroke="#605e69" fill="none" stroke-width="1.7"/>
-  <g class="foreleg">
-    <path class="paw" d="M237 303L232 331C223 339 231 343 242 341Q247 340 247 334L253 308Z"/>
+  <path class="ribs" d="M252 316Q266 296 281 299C303 301 309 317 306 325L265 326Z" opacity="0"/>
+  <g class="cat-body">
+    <path d="M238 296Q248 281 276 285C302 287 309 312 303 328Q301 341 288 341H274Q265 340 274 333L269 330 267 339Q265 343 251 341Q245 339 250 333L251 326Q235 320 238 296Z"/>
+    <path d="M284 310q-10 4-6 17l-6 5m-9-9 1 9m-9 6v3m31-3v3" stroke="#605e69" fill="none" stroke-width="1.7"/>
   </g>
-  <g class="cat-head">
-    <path d="M237 302q18 12 35-4" fill="none" stroke="#ffcb2f" stroke-width="4"/>
-    <circle cx="249" cy="311" r="5" fill="#ffcb2f"/>
-    <path d="M248 312v3" stroke-width="1.6"/>
-    <path d="M221 274Q218 261 222 245Q223 241 226 244L243 262Z"/>
-    <path class="ear" d="M253 263L273 242Q276 239 277 244Q280 257 278 276Z"/>
-    <path d="M217 281C217 248 282 246 282 280Q284 305 249 306C229 306 216 299 217 281Z"/>
-    <path d="M220 288l-11-2m12 6-9 3m65-9 12-3m-12 7 10 3" fill="none"/>
-    <g class="cat-eyes" stroke="none">
-      <ellipse cx="232" cy="281" rx="6.7" ry="8.4" fill="#ffc543"/>
-      <ellipse cx="255" cy="281" rx="7.6" ry="8.6" fill="#ffc543"/>
-      <ellipse cx="231" cy="280" rx="4.3" ry="5.8"/>
-      <ellipse cx="254" cy="280" rx="4.8" ry="6"/>
-      <path d="M229 277h.5m22.5 0h.5" stroke="#fff" stroke-width="3.2"/>
+  <g class="foreleg">
+    <path class="paw" d="M237 303Q235 318 232 331C223 339 231 343 242 341Q247 340 247 334Q250 320 253 308Z"/>
+  </g>
+  <path class="tail-root" d="M307 327q-1 7-8 11" fill="none" stroke="#595765" stroke-width="1.6" opacity="0"/>
+  <defs><path id="sleep-z" d="M0 1Q6-1 14 0Q6 7 0 15Q7 13 12 15Q15 16 17 13"/></defs>
+  <g transform="translate(236 227) rotate(-10)">
+    <g class="sleep-marks" fill="none" stroke-width="3.8" opacity="0">
+      <title>zzzz</title>
+      <use href="#sleep-z"/>
+      <use href="#sleep-z" transform="translate(22 -2) rotate(4)"/>
+      <use href="#sleep-z" transform="translate(44 -3) rotate(-3)"/>
+      <use href="#sleep-z" transform="translate(66 -6) rotate(3)"/>
     </g>
-    <path d="M240 290q3-2 6 0-3 5-6 0" stroke="none" fill="#f4b3ae"/>
+  </g>
+  <g class="cat-nod">
+    <g class="cat-head">
+      <g class="collar">
+        <path d="M237 302q18 12 35-4" fill="none" stroke="#ffcb2f" stroke-width="4"/>
+        <g class="bell">
+          <circle cx="249" cy="311" r="5" fill="#ffcb2f"/>
+          <path d="M248 312v3" stroke-width="1.6"/>
+        </g>
+      </g>
+      <path d="M221 274Q218 261 222 245Q223 241 226 244L243 262Z"/>
+      <path class="ear" d="M253 263L273 242Q276 239 277 244Q280 257 278 276Z"/>
+      <path d="M217 281C217 248 282 246 282 280Q284 305 249 306C229 306 216 299 217 281Z"/>
+      <path d="M220 288l-11-2m12 6-9 3m65-9 12-3m-12 7 10 3" fill="none"/>
+      <clipPath id="cat-blink">
+        <path class="eye-opening" d="M222 281Q232 259 242 281Q232 303 222 281ZM244 281Q255 259 266 281Q255 303 244 281Z"/>
+      </clipPath>
+      <g class="cat-eyes" stroke="none" clip-path="url(#cat-blink)">
+        <ellipse cx="232" cy="281" rx="6.7" ry="8.4" fill="#ffc543"/>
+        <ellipse cx="255" cy="281" rx="7.6" ry="8.6" fill="#ffc543"/>
+        <ellipse cx="231" cy="280" rx="4.3" ry="5.8"/>
+        <ellipse cx="254" cy="280" rx="4.8" ry="6"/>
+        <path d="M229 277h.5m22.5 0h.5" stroke="#fff" stroke-width="3.2"/>
+      </g>
+      <path class="lids" d="M226 281q6 6 12 0m10 0q7 6 14 0" fill="none" stroke="#ffc543" stroke-width="2.4" opacity="0"/>
+      <path d="M240 290q3-2 6 0-3 5-6 0" stroke="none" fill="#f4b3ae"/>
+    </g>
+  </g>
+  <g class="rest-paw" stroke="#605e69" stroke-width="1.7" fill="none" opacity="0">
+    <path d="M228 333q8-3 18 0l5 1m-17 5v2m12-7q2 4 0 6"/>
   </g>
 </g>
-<g stroke-width="2" class="shine"><path d="M277 126q2 22 16 22-14 1-16 22-1-20-15-22 15 0 15-22Z" fill="#ffcf24"/><path d="M297 119v17m-8-8h16M32 38l-9-16m-6 33L3 48"/></g></g></svg>
+<!-- Rotate the spark and helmet accents around their own centers. -->
+<g stroke-width="2">
+  <g class="shine">
+    <path d="M277 126q2 22 16 22-14 1-16 22-1-20-15-22 15 0 15-22Z" fill="#ffcf24"/>
+    <path d="M297 119v17m-8-8h16"/>
+  </g>
+  <path class="shine" d="M32 38l-9-16m-6 33L3 48"/>
+</g></g></svg>
