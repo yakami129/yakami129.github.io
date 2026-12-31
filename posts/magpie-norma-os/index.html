@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>研究完 Magpie，我决定让 Norma OS 尝试自主迭代 · 人类先下班</title><meta name="description" content="从 yetone 的三个 Loop 出发，思考独立开发者如何减少持续研发的负担。"><meta name="author" content="Yakami"><meta property="og:site_name" content="人类先下班"><meta property="og:title" content="研究完 Magpie，我决定让 Norma OS 尝试自主迭代 · 人类先下班"><meta property="og:description" content="从 yetone 的三个 Loop 出发，思考独立开发者如何减少持续研发的负担。"><meta property="og:type" content="article"><meta property="og:url" content="https://yakami129.github.io/posts/magpie-norma-os/"><meta property="og:image" content="https://yakami129.github.io/avatars/sleepy.webp"><link rel="canonical" href="https://yakami129.github.io/posts/magpie-norma-os/"><link rel="icon" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="人类先下班" href="/rss.xml"><style>.outline[data-astro-cid-hsztce4r]{align-self:start;font-size:14px;line-height:1.55;position:sticky;top:28px}strong[data-astro-cid-hsztce4r]{padding:4px 12px 12px;display:block}button[data-astro-cid-hsztce4r]{display:none}nav[data-astro-cid-hsztce4r]{overscroll-behavior:contain;scrollbar-width:thin;max-height:calc(100dvh - 96px);position:relative;overflow:auto}nav[data-astro-cid-hsztce4r] ol{margin:0;padding:0;list-style:none}nav[data-astro-cid-hsztce4r] ol ol{padding-left:14px;font-size:13px}nav[data-astro-cid-hsztce4r] a{border-left:2px solid var(--rule);overflow-wrap:anywhere;color:var(--soft);outline-offset:-3px;padding:7px 10px;text-decoration:none;display:block}nav[data-astro-cid-hsztce4r] a:hover{color:var(--ink);background:#fff9e1}nav[data-astro-cid-hsztce4r] [aria-current]{border-color:var(--y);color:var(--ink);background:#fff5cd;font-weight:600}@media (width<=999px){.outline[data-astro-cid-hsztce4r]{background:var(--paper);border-bottom:1px solid var(--rule);z-index:2;margin-bottom:18px;top:0}button[data-astro-cid-hsztce4r]{outline-offset:-3px;justify-content:space-between;align-items:center;width:100%;min-height:48px;font-weight:600;display:flex}button[data-astro-cid-hsztce4r]:after{content:"+";background:var(--y);border-radius:50%;width:28px;font-size:20px;line-height:28px}button[data-astro-cid-hsztce4r][aria-expanded=true]:after{content:"−"}strong[data-astro-cid-hsztce4r],button[data-astro-cid-hsztce4r][aria-expanded=false]~nav[data-astro-cid-hsztce4r]{display:none}nav[data-astro-cid-hsztce4r]{background:var(--paper);width:100%;max-height:64dvh;position:absolute;box-shadow:0 16px 28px #1713081a}nav[data-astro-cid-hsztce4r] a{min-height:44px;padding-block:11px}}
+</style><link rel="stylesheet" href="/_astro/Layout.DRT-c2gF.css"></head><body id="top"><main><header><a class="logo" href="/" aria-label="人类先下班首页"><img src="/astronaut.svg" width="34" height="30" alt="">人类先下班</a><div class="links"><details id="cat-options" hidden data-astro-cid-ar5dclwr><summary title="猫咪光标" aria-label="猫咪光标" data-astro-cid-ar5dclwr><svg width="21" height="22" viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-ar5dclwr><path d="M2 13 3 2l6 5q3-1 6 0l6-5 1 11c1 12-21 12-20 0Z" fill="currentColor" data-astro-cid-ar5dclwr></path><path d="M7 14v1m10-1v1" stroke="#ffda53" stroke-width="3" stroke-linecap="round" data-astro-cid-ar5dclwr></path></svg></summary><section aria-label="猫咪设置" data-astro-cid-ar5dclwr><button id="cat-switch" aria-pressed="true" data-astro-cid-ar5dclwr>猫咪光标</button><button id="cat-meow" data-astro-cid-ar5dclwr>喵喵气泡</button><button id="cat-yarn" title="按住拖动毛线球，点击或按回车看演示" data-astro-cid-ar5dclwr>按住拖球</button><button id="cat-load" aria-keyshortcuts="L" data-astro-cid-ar5dclwr>等待 · L</button><small data-astro-cid-ar5dclwr>按住拖动毛线球，轻点或回车看演示</small></section></details><i id="cat-volume" hidden aria-hidden="true" data-astro-cid-ar5dclwr></i><i id="cat-point" aria-hidden="true" data-astro-cid-ar5dclwr></i><canvas hidden id="kitten" aria-hidden="true" data-astro-cid-ar5dclwr></canvas><script type="module" src="/_astro/CatCursor.astro_astro_type_script_index_0_lang.BbOHm4rx.js"></script><a href="/#posts">文章</a><a href="/#work">作品</a></div></header><div class="reading"><aside class="outline" data-astro-cid-hsztce4r><button aria-expanded="false" aria-controls="chapters" data-astro-cid-hsztce4r>文章目录</button><strong data-astro-cid-hsztce4r>文章目录</strong><nav id="chapters" aria-label="文章目录" data-astro-cid-hsztce4r></nav></aside><script type="module" src="/_astro/Outline.astro_astro_type_script_index_0_lang.C8zMnPak.js"></script><article><a href="/#posts">← 全部文章</a><h1>研究完 Magpie，我决定让 Norma OS 尝试自主迭代</h1><small>从 0 到产品 · 2026-12-31</small><div class="prose"><p>人类先下班 · 从 0 到产品</p>
+<p>从 yetone 的三个 Loop 出发，思考独立开发者如何减少持续研发的负担。</p>
+<p>最近，我在思考一个问题：能不能在我上班，甚至睡觉的时候，让自己的产品继续迭代？</p>
+<p>作为一名独立开发者，我有不少想做的产品和功能。以 Norma OS 为例，已经规划了不少需求，也希望它能不断吸收其他优秀产品的设计和能力，但我没有足够的时间去推进这些事情。</p>
+<p>现在 AI 写代码已经很快了，可每次迭代，我仍然需要投入时间安排任务、确认方案、验收功能，还要担心不断修改的代码会不会越来越难维护。</p>
+<p>直到我研究了 yetone 迭代 Magpie 的方式，我开始思考另一种可能性。</p>
+<h2 id="01-yetone-是怎么迭代-magpie-的">01 yetone 是怎么迭代 Magpie 的？</h2>
+<p>yetone 分享了使用 Claude Code 并行运行三个 Loop 的工作流，分别负责社区维护、用户反馈和工程治理。他自己则在晚上集中处理一些问题，主要涉及 UI 和 UX。</p>
+<p><img src="/posts/magpie-norma-os/01-magpie-three-loops.png" alt="图 1｜依据公开工作流及三个提示词归纳，不是官方架构图。"></p>
+<p>图 1｜依据公开工作流及三个提示词归纳，不是官方架构图。</p>
+<p>我们直接来看他分享的三条 Prompt。</p>
+<h3 id="loop-1社区维护与需求交付">Loop 1：社区维护与需求交付</h3>
+<blockquote>
+<p>/loop 盯一下 GitHub issues，仔细分析，看看哪些是值得修复和实现的，修复或者实现后记得发版和回复，如果不值得修复或者实现也要回复，如果是中转站的广告商，就统一回复：感谢关注，日后会出相关合作方案，敬请期待。而不能一股脑地把第三方中转站直接加到我们产品里面。也要盯一下GitHub的PR，然后你要认真的去review PR的每行代码、每个逻辑，你要把代码拉下来实际跑一下，验证一下是否没有bug。因为我怕有的人提的PR，是无脑用Coding Agent乱写的，自己都没测过。所以你要看一下他这个PR，是否有问题，确保一切都没有问题，且实际验证过之后也没有问题的话，你才能够去合并，否则你就去回复一下这个PR或者关掉 PR。<br>
+另外还要监控一下 Magpie Discord Server 里用户的反馈，实时的加入讨论，如果有有价值的反馈和建议，就去做修复跟添加新的功能。如果值得进一步讨论，那就继续讨论。记得查看 Magpie Discord Server 里所有的 channel，一个都不能漏掉！记得在 Discord 里要真实地 at 人，而不是只叫名字，不然对方收不到你的消息！</p>
+</blockquote>
+<p>这个 Loop 承担了社区运营、需求分析、研发交付和代码审查的工作。</p>
+<p>值得注意的是，yetone 并没有要求 AI 无条件实现所有需求，而是要求它判断哪些事情值得做。对于社区贡献的 PR，也要求实际运行和验证后才能合并。</p>
+<h3 id="loop-2主动发现用户反馈">Loop 2：主动发现用户反馈</h3>
+<blockquote>
+<p>/loop 盯一下推特上关于 magpie 的反馈，如果是有价值的反馈，或者是真实可复现的 bug，那么就去做实现或者修复。完毕后记得上线，上线后记得回复推特</p>
+<p>你应该先用便宜的决策模型比如 jev 去判断推文是不是与 magpie 相关，是不是 magpie 的反馈，如果不是直接忽略不要把内容转发给你，不然太浪费 Token 了</p>
+</blockquote>
+<p>这个 Loop 不再局限于 GitHub Issues，而是主动去社交平台寻找用户反馈。</p>
+<p>其中还有一个值得参考的细节：使用成本较低的决策模型进行前置过滤，将真正需要处理的问题交给能力更强的模型，避免持续运行过程中浪费大量 Token。</p>
+<h3 id="loop-3工程治理与经验沉淀">Loop 3：工程治理与经验沉淀</h3>
+<blockquote>
+<p>/loop 现在 magpie 完全是自动化更改代码和合并社区里的 PR，你要定时清理一下屎山代码和恶意代码防止项目变得难以维护以至于变废，并总结出经验教训，比如哪些是不应该合并的哪些是验证不慎密的等等放到经验中防止以后的 agent 犯同样的错误，以及要把老是提低质量代码的人拉入黑名单</p>
+</blockquote>
+<p>前两个 Loop 会不断产生新的代码变更，第三个 Loop 则负责控制这些变更带来的长期风险。它不仅需要主动清理技术债，还需要复盘哪些代码不应该合并、哪些验证不够充分，并将失败经验沉淀下来，避免后续 Agent 重复犯错。</p>
+<p>这个模式让我最感兴趣的有三点：AI 不再完全依赖人主动分配任务，开始参与产品需求的价值判断和取舍，还可以通过持续复盘改善后续研发方式。</p>
+<h2 id="02-为什么他的-loop-能够运行">02 为什么他的 Loop 能够运行？</h2>
+<p>我进一步研究了 <a href="https://github.com/yetone/magpie">Magpie 的代码仓库</a>，发现几个值得借鉴的地方。</p>
+<h3 id="让-ai-理解产品">让 AI 理解产品</h3>
+<p>一个功能到底值不值得做？当用户提出需求时，AI 不仅需要理解代码，还需要知道产品为什么要这样设计。</p>
+<p>Magpie 在仓库中维护了设计文档，并通过 <a href="https://github.com/yetone/magpie/blob/main/AGENTS.md">AGENTS.md</a> 要求 Agent 在修改相关模块之前读取设计参考。这些文档为 AI 理解已有的设计决策提供了依据。</p>
+<h3 id="给-ai-真实的验证环境">给 AI 真实的验证环境</h3>
+<p>根据公开讨论整理，yetone 为 Agent 提供了 macOS、Windows 和 Linux 的运行环境，使它能够在对应平台上复现和验证问题。</p>
+<p>如果 AI 只能修改代码，却无法实际运行产品，那么它很难独立完成一个可靠的研发闭环。这也是我一直重视 E2E 测试的原因。</p>
+<h3 id="不断总结过去犯过的错误">不断总结过去犯过的错误</h3>
+<p>Magpie 有一个让我印象很深的文件：<a href="https://github.com/yetone/magpie/blob/main/LESSONS.md">LESSONS.md</a>。里面记录具体错误案例、相关 Issue 或 Commit，以及从中提炼的经验。部分反复发生的问题，还有机会沉淀到正式代码规范中。</p>
+<p><img src="/posts/magpie-norma-os/02-lessons-feedback.png" alt="图 2｜从失败复盘到持久化工程知识的反馈环。"></p>
+<p>图 2｜从失败复盘到持久化工程知识的反馈环。</p>
+<p>这意味着，一次研发失败不仅需要被修复，还可以成为改善后续研发方式的依据。随着经验不断积累，Agent 下次工作时就有了更多可以参考的约束。</p>
+<h2 id="03-从分配任务到委派职责">03 从分配任务到委派职责</h2>
+<p>过去，我使用 Coding Agent 的方式是告诉它：帮我实现这个需求，或者帮我解决这个 Bug。任务完成后，再由我提出下一个任务。</p>
+<p>但我希望未来能够直接委派一项长期职责：</p>
+<blockquote>
+<p>在既定产品方向和工程规则下，持续维护这款软件，主动发现问题，处理已经批准的需求，并验证每一次修改。</p>
+</blockquote>
+<p><img src="/posts/magpie-norma-os/03-task-to-responsibility.png" alt="图 3｜委派的单位从一个工作项变成持续性的职责。"></p>
+<p>图 3｜委派的单位从一个工作项变成持续性的职责。</p>
+<p>两种方式的区别在于，当我停止工作的时候，后者仍然有机会继续推进。AI 主动发现任务、执行任务、验证结果，再根据反馈进入下一轮迭代。</p>
+<p>对于独立开发者来说，这可能意味着一个人能够逐渐具备一支软件研发团队的交付能力。</p>
+<h2 id="04-如何防止-ai-把产品改得面目全非">04 如何防止 AI 把产品改得面目全非？</h2>
+<p>我并不希望把产品的所有决策权都交给 AI。我需要知道哪些事情值得做，也需要确保产品一直沿着我规划的路线演进。不然迭代一段时间后，我自己都不知道产品变成什么样了。</p>
+<p><img src="/posts/magpie-norma-os/04-authorization-gates.png" alt="图 4｜拟议的授权边界与独立验证体系。"></p>
+<p>图 4｜拟议的授权边界与独立验证体系。</p>
+<p>我愿意让 AI 自主收集用户反馈、安排已批准需求的优先级、修复 Bug、重构代码、偿还技术债，并在通过质量门禁后自动合并和发布。但新功能是否值得做、是否符合产品定位，以及产品方向的变化，仍然需要由我来决定。</p>
+<p>产品方向可以通过 Roadmap 和历史设计决策来控制，那么工程质量呢？结合我之前设计 AI 研发流水线的经验，我认为至少需要三项基础保障。</p>
+<h3 id="独立维护的-e2e-测试体系">独立维护的 E2E 测试体系</h3>
+<p>AI 修改业务代码时，不能为了通过测试而随意修改验收标准。测试体系需要独立的维护和审查机制。</p>
+<h3 id="多-ai-交叉-code-review">多 AI 交叉 Code Review</h3>
+<p>由独立于实现过程的 Agent 审查代码，发现实现者可能遗漏的问题。</p>
+<h3 id="架构约束与自动化-lint">架构约束与自动化 Lint</h3>
+<p>把能够明确表达的架构规则变成自动检查，防止高频迭代不断破坏原有的工程结构。</p>
+<p>我希望在这些保障下，让常规研发任务能够自主推进，而我只需要处理无法自动判断的事情。</p>
+<h2 id="05-我决定拿-norma-os-做一次实验">05 我决定拿 Norma OS 做一次实验</h2>
+<p>我准备参考 Magpie 的方式，为 Norma OS 建立三个 Loop。</p>
+<p><img src="/posts/magpie-norma-os/05-norma-os-plan.png" alt="图 5｜拟议实践模式，尚未执行或验证。"></p>
+<p>图 5｜拟议实践模式，尚未执行或验证。</p>
+<p>新需求由我判断价值并纳入 Roadmap，AI 自主安排后续研发工作。我希望尽量使用现有的 Coding Agent、GitHub Issues、自动化测试和 CI，不再额外搭建一套复杂的 Agent 编排平台。</p>
+<p>我准备让这套模式连续运行七天，看看自己能否从每天安排研发任务，逐渐转变为只需要集中处理产品决策和少量异常。</p>
+<h3 id="下一期--norma-os-自主迭代实践">下一期 · Norma OS 自主迭代实践</h3>
+<p>实验还没有开始。我会分享三个 Loop 的具体搭建过程，以及后续实际交付、人工干预、返工和 Token 消耗情况。</p>
+<h2 id="06-从独立开发者到产品经营者">06 从独立开发者到产品经营者</h2>
+<p>我希望未来可以把更多精力放在寻找需求、理解用户、规划产品和商业化上，而不是每天亲自推进研发任务。</p>
+<p>对于我来说，理想的一人软件团队，是即使我正在上班或者休息，自己的产品也能够沿着既定方向继续迭代。</p>
+<p>我想看看，现在的 AI 是否已经能够帮助我做到这件事。</p>
+<h3 id="参考资料">参考资料</h3>
+<ul>
+<li>
+<p><a href="https://x.com/yetone/status/2109855710444237018">yetone 的工作流分享</a></p>
+</li>
+<li>
+<p><a href="https://x.com/wquguru/status/2109650264601117141">WquGuru 对 Magpie 的实践拆解</a></p>
+</li>
+<li>
+<p><a href="https://github.com/yetone/magpie">Magpie 公开仓库</a></p>
+</li>
+<li>
+<p><a href="https://u1-lab.xiaoxia.io/yetone-loop-workflow/">公开工作流整理</a></p>
+</li>
+</ul>
+<p>三条提示词依据提供的原始截图转录，仅合并折行。X 原帖此前未能直接打开核验；仓库约束不等同于所有操作均无人监督，实际效果未获独立验证。</p>
+<p>人类先下班 · 把重复的活交给 AI，早点下班。</p>
+</div><a href="/#posts">← 全部文章</a></article></div><footer><small>联系与订阅　/　ELSEWHERE</small><a href="https://github.com/yakami129" aria-label="Yakami 的 GitHub"><b>GitHub</b> @yakami129<span><svg viewBox="0 0 16 16" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-o65qyngq><path d="M3.5 12.5l9-9m-8 0h8v8" data-astro-cid-o65qyngq></path></svg></span></a><a href="https://x.com/yakami0129"><b>X</b> @yakami0129<span><svg viewBox="0 0 16 16" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-o65qyngq><path d="M3.5 12.5l9-9m-8 0h8v8" data-astro-cid-o65qyngq></path></svg></span></a><div class="social"><b>微信公众号</b><span>人类先下班</span><button aria-label="复制微信公众号名称" aria-live="polite">复制名称</button></div><div class="social"><b>小红书</b><span>人类先下班</span><a href="https://www.xiaohongshu.com/search_result?keyword=%E4%BA%BA%E7%B1%BB%E5%85%88%E4%B8%8B%E7%8F%AD">搜索账号</a><button aria-label="复制小红书名称" aria-live="polite">复制名称</button></div><a href="/rss.xml"><b>RSS</b> 订阅文章<span><svg viewBox="0 0 16 16" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-o65qyngq><path d="M3.5 12.5l9-9m-8 0h8v8" data-astro-cid-o65qyngq></path></svg></span></a><div>© 2026 人类先下班<a href="#top">回到顶部 ↑</a></div></footer></main><script type="module">for(let e of document.querySelectorAll(`.social`)){let t=e.querySelector(`button`),n=e.querySelector(`span`),r;t.onclick=async()=>{clearTimeout(r);try{await navigator.clipboard.writeText(n.innerText),t.textContent=`已复制`}catch{let e=document.createRange();e.selectNodeContents(n);let r=getSelection();r?.removeAllRanges(),r?.addRange(e),t.textContent=`请手动复制`}r=window.setTimeout(()=>{t.textContent=`复制名称`},3500)}}</script></body></html>
